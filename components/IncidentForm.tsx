@@ -27,8 +27,8 @@ function Field({
   return (
     <div className="space-y-2">
       <div className="flex items-end justify-between gap-3">
-        <label className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">{label}</label>
-        {hint ? <span className="text-xs text-zinc-500 dark:text-zinc-400">{hint}</span> : null}
+        <label className="text-sm font-semibold text-slate-900">{label}</label>
+        {hint ? <span className="text-xs text-slate-500">{hint}</span> : null}
       </div>
       {children}
       {error ? <p className="text-sm text-rose-600">{error}</p> : null}
@@ -38,17 +38,17 @@ function Field({
 
 type IncidentFormProps =
   | {
-      mode: "create";
-      initial?: never;
-      onSubmit?: (payload: CreateIncidentDTO) => Promise<void>;
-      onDelete?: never;
-    }
+    mode: "create";
+    initial?: never;
+    onSubmit?: (payload: CreateIncidentDTO) => Promise<void>;
+    onDelete?: never;
+  }
   | {
-      mode: "edit";
-      initial: Incident;
-      onSubmit?: (payload: UpdateIncidentDTO) => Promise<void>;
-      onDelete?: () => Promise<void>;
-    };
+    mode: "edit";
+    initial: Incident;
+    onSubmit?: (payload: UpdateIncidentDTO) => Promise<void>;
+    onDelete?: () => Promise<void>;
+  };
 
 export function IncidentForm(props: IncidentFormProps) {
   const router = useRouter();
@@ -149,14 +149,14 @@ export function IncidentForm(props: IncidentFormProps) {
   }
 
   const inputBase =
-    "w-full rounded-2xl border bg-white px-4 py-3 text-zinc-900 shadow-sm outline-none transition " +
-    "placeholder:text-zinc-400 focus:ring-4 " +
-    "dark:bg-zinc-950 dark:text-zinc-50";
+    "w-full rounded-2xl border bg-white/90 px-4 py-3 text-slate-900 shadow-sm outline-none transition " +
+    "placeholder:text-slate-400 focus:ring-4";
+
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {formError ? (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-800 dark:border-rose-900/40 dark:bg-rose-950/30 dark:text-rose-200">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-800">
           <div className="text-sm font-semibold">{mode === "edit" ? "Save failed" : "Create failed"}</div>
           <div className="mt-1 text-sm opacity-90">{formError}</div>
         </div>
@@ -170,9 +170,9 @@ export function IncidentForm(props: IncidentFormProps) {
               onChange={(e) => setValues((s) => ({ ...s, title: e.target.value }))}
               className={cn(
                 inputBase,
-                "border-zinc-200 focus:border-zinc-300 focus:ring-zinc-200/60",
-                "dark:border-zinc-800 dark:focus:border-zinc-700 dark:focus:ring-zinc-700/40"
+                "border-slate-200 focus:border-sky-300 focus:ring-sky-200/70"
               )}
+
               placeholder="e.g. Water leak at Floor 2"
             />
           </Field>
@@ -203,8 +203,8 @@ export function IncidentForm(props: IncidentFormProps) {
                 className={cn(
                   "flex items-center justify-center rounded-2xl border px-4 py-3 text-sm font-semibold transition",
                   values.category === c
-                    ? "border-zinc-900 bg-zinc-900 text-white shadow-sm dark:border-white dark:bg-white dark:text-zinc-900"
-                    : "border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900/30"
+                    ? "border-sky-400 bg-sky-50 text-sky-800 shadow-sm"
+                    : "border-slate-200 bg-white text-slate-800 hover:bg-sky-50/60"
                 )}
               >
                 {c}
@@ -237,7 +237,7 @@ export function IncidentForm(props: IncidentFormProps) {
           type="button"
           disabled={loading}
           onClick={() => router.push("/incidents")}
-          className="rounded-2xl border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 shadow-sm transition hover:bg-zinc-50 disabled:opacity-60 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900/30"
+          className="rounded-2xl border border-slate-200 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur transition hover:bg-white disabled:opacity-60"
         >
           Cancel
         </button>
@@ -248,7 +248,7 @@ export function IncidentForm(props: IncidentFormProps) {
               type="button"
               disabled={loading}
               onClick={handleDelete}
-              className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm font-semibold text-rose-700 shadow-sm transition hover:bg-rose-100 disabled:opacity-60 dark:border-rose-900/40 dark:bg-rose-950/25 dark:text-rose-200 dark:hover:bg-rose-950/40"
+              className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm font-semibold text-rose-700 shadow-sm transition hover:bg-rose-100 disabled:opacity-60"
             >
               Delete
             </button>
@@ -257,7 +257,7 @@ export function IncidentForm(props: IncidentFormProps) {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-2xl bg-gradient-to-b from-zinc-900 to-zinc-800 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-zinc-800 hover:to-zinc-700 disabled:opacity-60 dark:from-white dark:to-zinc-200 dark:text-zinc-900 dark:hover:from-zinc-100 dark:hover:to-white"
+            className="rounded-2xl bg-gradient-to-r from-sky-600 via-indigo-600 to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-60"
           >
             {loading ? "Saving..." : mode === "create" ? "Create Incident" : "Save Changes"}
           </button>
